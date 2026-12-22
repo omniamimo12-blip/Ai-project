@@ -1,0 +1,74 @@
+# pip requirements
+#
+# Two environments are tested. See docs/decisions/2026_10_13_python_environment.md.
+#   Python 3.12.10 the environment for new result runs from 2026-10-13, with the
+#                  newest releases of that date (torch 2.14.1, numpy 2.5.4,
+#                  transformers 5.19.0).
+#   Python 3.8.3   the environment that produced every result recorded before that
+#                  date. Its exact versions are in requirements-py38-record.txt.
+# The lower limits of the first three sections are the versions of the Python 3.8.3
+# environment. Optional thermodynamic libraries are in requirements-thermodynamic.txt.
+
+# -------------------------------------------------------
+# Training loop, probes and tests
+# -------------------------------------------------------
+torch>=2.4.1
+numpy>=1.24.4
+scipy>=1.10.1
+pandas>=2.0.3
+scikit-learn>=1.3.2
+gymnasium>=1.1.1
+pygame>=2.6.1
+matplotlib>=3.7.5
+Pillow>=10.4.0
+pytest>=8.2.0
+
+# -------------------------------------------------------
+# Integrated information, optional since 2026-11-03
+# The project dropped IIT on that date (docs/decisions/2026_11_03_phi_out_of_the_agent.md).
+# A default run computes no phi and needs no pyphi. pyphi is needed only with
+# --phi-control on, which reproduces the runs made before that date.
+# pyphi 1.2.0 uses names that Python 3.10 removed. models/evaluation/iit_phi.py adds
+# them for the import, so pyphi 1.2.0 works on Python 3.8 and on Python 3.12. With
+# --phi-control on and without pyphi the training loop stops, unless --phi-proxy asks
+# for a stand-in formula, labelled "proxy" in the phi_method column.
+# The pin keeps pyphi 2.x out, which has a different interface.
+# -------------------------------------------------------
+pyphi==1.2.0          # licence GPL 3.0 or later
+networkx>=3.1
+
+# -------------------------------------------------------
+# Optional modules. The training loop loads none of these.
+# -------------------------------------------------------
+transformers>=4.46.3
+sentence-transformers>=3.2.1
+huggingface_hub>=0.24.0
+accelerate>=0.33.0
+bitsandbytes>=0.43.0  # 4-bit loading of the optional Qwen2-VL module
+qwen-vl-utils>=0.0.4
+faiss-cpu>=1.8.0
+einops>=0.8.0
+
+# -------------------------------------------------------
+# Listed before 2026-10-13 and kept as they were. No tracked Python file imports
+# these packages.
+# -------------------------------------------------------
+opencv-python>=4.10.0
+librosa>=0.10.0
+soundfile>=0.12.0
+grpcio>=1.60.0
+protobuf>=4.25.0
+fastapi>=0.111.0
+uvicorn>=0.30.0
+aiohttp>=3.9.0
+tiktoken>=0.7.0
+pydantic>=2.8.0
+tqdm>=4.66.0
+wandb>=0.17.0
+
+# -------------------------------------------------------
+# Dev
+# -------------------------------------------------------
+pytest-asyncio>=0.23.0
+black>=24.0.0
+flake8>=7.0.0

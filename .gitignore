@@ -1,0 +1,63 @@
+
+---
+
+#### **.gitignore**
+```plaintext
+# Python
+*.pyc
+__pycache__/
+
+# Virtual Environment
+.env
+.env/
+venv/
+
+# Unreal Engine
+Saved/
+DerivedDataCache/
+
+# Logs
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+principles_of_acm.html
+articles/
+repo_structure_omni2.yaml
+flattened_repo_omni_2.txt
+masataka_watanabe_generative_model_law.md
+mcp.json
+pytest_out.txt
+pytest_out2.txt
+
+
+
+acm_iit_gnw_explanation.pdf
+.gitignore
+flattened_repo.docx
+acm_iit_gnw_explanation.txt
+flattened_repo.txt
+fr.sh
+pdf_to_text.py
+repo_structure.yaml
+pdf_to_text.py
+pdf_to_text.py
+
+# Runtime state files
+memory_state.pkl
+*.pkl
+
+# Training runs (large, reproducible)
+runs/
+
+docs/markdowns/
+
+# Provenance verification (local only)
+scripts/verify_provenance.py
+plan.md
+
+# Code graph cache, rebuilt by the code search server.
+graft/
+.ignore
